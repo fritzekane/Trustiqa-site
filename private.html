@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trustiqa Private — Protection for Everyday People</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --white: #ffffff; --off: #f4faf7;
+    --green: #00c47a; --green2: #00a366;
+    --green-dim: rgba(0,196,122,0.10);
+    --dark: #0d1b2a; --text: #1a2332;
+    --muted: #6b7a8d; --border: #e8ecf0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 68px; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-mark { width: 34px; height: 34px; background: var(--green); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; color: white; font-weight: 900; }
+  .nav-logo-text { font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+  .nav-logo-text span { color: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-back { color: var(--muted); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+  .nav-back:hover { color: var(--text); }
+  .nav-signin { color: var(--muted); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+  .nav-signin:hover { color: var(--text); }
+  .nav-cta { background: var(--green); color: white; border: none; border-radius: 9px; padding: 10px 22px; font-size: 0.875rem; font-weight: 700; cursor: pointer; text-decoration: none; font-family: 'Inter', sans-serif; }
+  .nav-cta:hover { background: var(--green2); }
+  section { padding: 100px 24px; }
+  .hero { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; background: #ffffff; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--green-dim); border: 1px solid rgba(0,196,122,0.25); border-radius: 100px; padding: 6px 16px; font-size: 0.78rem; font-weight: 600; color: var(--green); margin-bottom: 24px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 16px; color: var(--dark); }
+  .hero h1 span { color: var(--green); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 500px; margin: 0 auto 36px; line-height: 1.7; }
+  .check-bar { display: flex; align-items: center; max-width: 600px; width: 100%; margin: 0 auto 12px; background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .check-input { flex: 1; background: transparent; border: none; padding: 18px 20px; color: var(--text); font-size: 0.95rem; font-family: 'Inter', sans-serif; outline: none; }
+  .check-input::placeholder { color: #b0bac5; }
+  .check-btn { background: var(--green); color: white; border: none; padding: 18px 28px; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; transition: background 0.2s; }
+  .check-btn:hover { background: var(--green2); }
+  .section-label { font-size: 0.75rem; font-weight: 700; color: var(--green); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; margin-bottom: 14px; }
+  .section-title { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; text-align: center; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; color: var(--dark); }
+  .section-sub { text-align: center; color: var(--muted); max-width: 520px; margin: 0 auto 56px; font-size: 0.95rem; line-height: 1.7; }
+  #how { background: var(--off); }
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 960px; margin: 0 auto; align-items: start; }
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step { display: flex; gap: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .step-num { width: 36px; height: 36px; border-radius: 9px; background: var(--green-dim); border: 1px solid rgba(0,196,122,0.25); color: var(--green); font-weight: 800; font-size: 0.875rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; color: var(--dark); }
+  .step p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .examples { display: flex; flex-direction: column; gap: 14px; }
+  .example { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; display: flex; gap: 14px; align-items: flex-start; }
+  .example-icon { font-size: 20px; flex-shrink: 0; }
+  .example h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 4px; color: var(--dark); }
+  .example p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+  #results { background: var(--white); }
+  .results-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 820px; margin: 0 auto; }
+  .result-card { border-radius: 16px; padding: 28px 22px; text-align: center; border: 1.5px solid var(--border); background: var(--white); }
+  .result-icon { font-size: 2rem; margin-bottom: 12px; }
+  .result-label { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+  .result-label.safe { color: #00c47a; }
+  .result-label.caution { color: #f59e0b; }
+  .result-label.danger { color: #ef4444; }
+  .result-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+  .result-action { font-size: 0.78rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; display: inline-block; }
+  .result-action.safe { background: rgba(0,196,122,0.1); color: #00c47a; }
+  .result-action.caution { background: rgba(245,158,11,0.1); color: #f59e0b; }
+  .result-action.danger { background: rgba(239,68,68,0.1); color: #ef4444; }
+  #join { background: var(--off); }
+  .join-box { max-width: 520px; margin: 0 auto; background: var(--white); border: 1.5px solid rgba(0,196,122,0.25); border-radius: 20px; padding: 48px 40px; text-align: center; box-shadow: 0 8px 40px rgba(0,196,122,0.08); }
+  .join-box h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; color: var(--dark); }
+  .join-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 28px; line-height: 1.7; }
+  .join-input { width: 100%; background: var(--off); border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--text); font-size: 0.9rem; font-family: 'Inter', sans-serif; outline: none; margin-bottom: 12px; transition: border-color 0.2s; }
+  .join-input:focus { border-color: var(--green); }
+  .join-input::placeholder { color: #b0bac5; }
+  .join-btn { width: 100%; background: var(--green); color: white; border: none; border-radius: 10px; padding: 16px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.2s; }
+  .join-btn:hover { background: var(--green2); }
+  .success-msg { display: none; color: var(--green); font-size: 0.9rem; font-weight: 600; padding: 14px; background: var(--green-dim); border: 1px solid rgba(0,196,122,0.25); border-radius: 10px; margin-top: 12px; }
+  footer { background: var(--off); border-top: 1px solid var(--border); padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 0.8rem; color: var(--muted); }
+  footer a { color: var(--green); text-decoration: none; }
+  @media (max-width: 768px) { nav { padding: 0 20px; } .how-grid { grid-template-columns: 1fr; } .results-grid { grid-template-columns: 1fr; } .join-box { padding: 32px 24px; } footer { flex-direction: column; text-align: center; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo"><div class="nav-logo-mark">T</div><div class="nav-logo-text">Trust<span>iqa</span></div></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back</a>
+    <a href="#" class="nav-signin" onclick="alert('Sign in is coming soon. Join the waitlist and we will notify you the moment it opens.'); return false;">Sign In</a>
+    <a href="#join" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">👤 For Everyday People</div>
+  <h1>Simple. Clear. <span>Safe.</span></h1>
+  <p class="hero-sub">You do not need to be technical. If something feels off, paste it in and Trustiqa is designed to tell you exactly what it found, in plain language you understand.</p>
+  <div class="check-bar">
+    <input class="check-input" type="text" placeholder="Paste a suspicious link, email or message here..." id="checkInput">
+    <button class="check-btn" onclick="handleCheck()">🛡️ Check Trust ✓</button>
+  </div>
+</section>
+
+<section id="how">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Four simple steps</h2>
+  <p class="section-sub">No accounts. No technical knowledge. No confusion. Just paste and get your answer.</p>
+  <div class="how-grid">
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h3>Copy the link or message</h3><p>Got a suspicious email or link? Copy it, including the link hiding behind a button or image.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><h3>Paste it into Trustiqa</h3><p>No login needed. No technical setup. Just paste and click Check. Takes less than 5 seconds.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><h3>Get a clear answer</h3><p>Trustiqa is designed to tell you Safe, Caution, or Do Not Click with a simple explanation in your own language.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div><h3>Know exactly what to do next</h3><p>Every result comes with a clear recommended action. Not just a score — an answer.</p></div></div>
+    </div>
+    <div class="examples">
+      <div class="example"><div class="example-icon">📧</div><div><h4>That email from your bank</h4><p>Is it really from your bank or someone pretending? Trustiqa is designed to check the actual link hidden behind the button, not just the text you see.</p></div></div>
+      <div class="example"><div class="example-icon">📱</div><div><h4>That message from a stranger</h4><p>Someone sends you a link with an offer that sounds too good. Trustiqa is designed to check if it is real or a scam before you tap it.</p></div></div>
+      <div class="example"><div class="example-icon">🔗</div><div><h4>That link your friend forwarded</h4><p>Even people you trust can accidentally forward dangerous links. A quick Trustiqa check takes 5 seconds.</p></div></div>
+      <div class="example"><div class="example-icon">🌍</div><div><h4>Results in your language</h4><p>Plain language, not just plain English. Swedish, Arabic, Norwegian, Danish, Finnish and more.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="section-label">Your Result</div>
+  <h2 class="section-title">Three clear answers. No guessing.</h2>
+  <p class="section-sub">Every check ends with one of three verdicts, each with a simple explanation and a clear next step.</p>
+  <div class="results-grid">
+    <div class="result-card"><div class="result-icon">✅</div><div class="result-label safe">Safe</div><div class="result-desc">Nothing suspicious found. This looks legitimate and consistent with what it claims to be.</div><div class="result-action safe">You can proceed</div></div>
+    <div class="result-card"><div class="result-icon">⚠️</div><div class="result-label caution">Caution</div><div class="result-desc">Something does not quite add up. Not confirmed dangerous but worth a second look before you act.</div><div class="result-action caution">Verify before acting</div></div>
+    <div class="result-card"><div class="result-icon">🚨</div><div class="result-label danger">Do Not Click</div><div class="result-desc">Confirmed threat signals. Delete it, block the sender, and do not click, reply, or share anything.</div><div class="result-action danger">Stop, do not engage</div></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="section-label">Get Early Access</div>
+  <h2 class="section-title">Be first when we launch</h2>
+  <p class="section-sub">Trustiqa is currently in development. Join the waitlist and we will let you know the moment it is ready.</p>
+  <div class="join-box">
+    <h3>Join the Waitlist</h3>
+    <p>No spam. No pressure. Just one email when Trustiqa is ready for you.</p>
+    <input type="email" class="join-input" placeholder="Your email address" id="waitlistEmail">
+    <button class="join-btn" onclick="submitWaitlist()">Get Early Access →</button>
+    <div class="success-msg" id="waitlistSuccess">✓ You are on the list. We will be in touch soon.</div>
+  </div>
+</section>
+
+<footer>
+  <strong style="color:var(--dark)">Trust<span style="color:var(--green)">iqa</span></strong>
+  <span>Designed to make the internet safer for everyone. Built in Stockholm, Sweden 🇸🇪</span>
+  <div style="display:flex;gap:20px;"><a href="mailto:trustfenceai@gmail.com">Contact</a><a href="/">Home</a></div>
+</footer>
+
+<script>
+function handleCheck() {
+  const val = document.getElementById('checkInput').value.trim();
+  if (!val) { document.getElementById('checkInput').style.borderColor = '#ef4444'; return; }
+  alert('Trustiqa is coming soon. Join the waitlist to be first to use it.');
+}
+async function submitWaitlist() {
+  const email = document.getElementById('waitlistEmail').value;
+  const btn = document.querySelector('.join-btn');
+  if (!email || !email.includes('@')) { document.getElementById('waitlistEmail').style.borderColor = '#ef4444'; return; }
+  btn.textContent = 'Joining...'; btn.disabled = true;
+  try {
+    const res = await fetch('/.netlify/functions/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, source: 'private' })
+    });
+    if (!res.ok) throw new Error('Request failed');
+    document.getElementById('waitlistEmail').style.borderColor = '#00c47a';
+    document.getElementById('waitlistSuccess').style.display = 'block';
+    document.getElementById('waitlistEmail').value = '';
+    btn.style.display = 'none';
+  } catch(err) { btn.textContent = 'Get Early Access →'; btn.disabled = false; alert('Something went wrong. Please try again.'); }
+}
+</script>
+</body>
+</html>

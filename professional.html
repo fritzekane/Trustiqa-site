@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trustiqa Professional — Protection for Businesses and Teams</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #00c47a; --green2: #00a366;
+    --green-dim: rgba(0,196,122,0.10);
+    --white: #ffffff; --off: #f4faf7;
+     
+    
+    --green: #00c47a;
+    --dark: #0d1b2a; --text: #1a2332;
+    --muted: #6b7a8d; --border: #e8ecf0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 68px; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-mark { width: 34px; height: 34px; background: var(--green); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; color: white; font-weight: 900; }
+  .nav-logo-text { font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+  .nav-logo-text span { color: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-back { color: var(--muted); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+  .nav-back:hover { color: var(--text); }
+  .nav-signin { color: var(--muted); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+  .nav-signin:hover { color: var(--text); }
+  .nav-cta { background: var(--green); color: white; border: none; border-radius: 9px; padding: 10px 22px; font-size: 0.875rem; font-weight: 700; cursor: pointer; text-decoration: none; font-family: 'Inter', sans-serif; }
+  .nav-cta:hover { background: var(--green2); }
+  section { padding: 100px 24px; }
+  .hero { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; background: #ffffff; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--green-dim); border: 1px solid rgba(0,196,122,0.25); border-radius: 100px; padding: 6px 16px; font-size: 0.78rem; font-weight: 600; color: var(--green); margin-bottom: 24px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 16px; color: var(--dark); }
+  .hero h1 span { color: var(--green); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
+  .insight-box { max-width: 640px; margin: 0 auto 40px; background: var(--green-dim); border: 1px solid rgba(0,196,122,0.15); border-radius: 14px; padding: 24px 28px; text-align: center; }
+  .insight-box p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+  .insight-box strong { color: var(--green); }
+  .check-bar { display: flex; align-items: center; max-width: 600px; width: 100%; margin: 0 auto; background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .check-input { flex: 1; background: transparent; border: none; padding: 18px 20px; color: var(--text); font-size: 0.95rem; font-family: 'Inter', sans-serif; outline: none; }
+  .check-input::placeholder { color: #b0bac5; }
+  .check-btn { background: var(--green); color: white; border: none; padding: 18px 28px; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; transition: background 0.2s; }
+  .check-btn:hover { background: var(--green2); }
+  .section-label { font-size: 0.75rem; font-weight: 700; color: var(--green); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; margin-bottom: 14px; }
+  .section-title { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; text-align: center; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; color: var(--dark); }
+  .section-sub { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto 52px; font-size: 0.95rem; line-height: 1.7; }
+  #layers { background: var(--off); }
+  .layers-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; max-width: 880px; margin: 0 auto 16px; }
+  .layer { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .layer:hover { border-color: rgba(0,196,122,0.3); box-shadow: 0 4px 20px rgba(0,196,122,0.06); }
+  .layer-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 7px; background: var(--green-dim); border: 1px solid rgba(0,196,122,0.25); color: var(--green); font-size: 0.8rem; font-weight: 800; margin-bottom: 12px; }
+  .layer h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+  .layer p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+  .layer-full { background: var(--white); border: 1.5px solid rgba(0,196,122,0.25); border-radius: 14px; padding: 24px; max-width: 880px; margin: 0 auto; }
+  .layer-full h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: var(--green); }
+  .layer-full p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+  #verdicts { background: var(--white); }
+  .verdicts-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; max-width: 820px; margin: 0 auto; }
+  .verdict { background: var(--off); border: 1px solid var(--border); border-radius: 16px; padding: 28px 20px; text-align: center; }
+  .verdict-icon { font-size: 2rem; margin-bottom: 10px; }
+  .verdict-label { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; }
+  .verdict-label.safe { color: #00c47a; }
+  .verdict-label.caution { color: #f59e0b; }
+  .verdict-label.danger { color: #ef4444; }
+  .verdict-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .verdict-action { font-size: 0.75rem; font-weight: 700; padding: 7px 12px; border-radius: 7px; display: inline-block; }
+  .verdict-action.safe { background: rgba(0,196,122,0.1); color: #00c47a; }
+  .verdict-action.caution { background: rgba(245,158,11,0.1); color: #f59e0b; }
+  .verdict-action.danger { background: rgba(239,68,68,0.1); color: #ef4444; }
+  #join { background: var(--off); }
+  .join-box { max-width: 520px; margin: 0 auto; background: var(--white); border: 1.5px solid rgba(0,196,122,0.25); border-radius: 20px; padding: 48px 40px; text-align: center; box-shadow: 0 8px 40px rgba(0,196,122,0.06); }
+  .join-box h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; color: var(--dark); }
+  .join-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 28px; line-height: 1.7; }
+  .join-input { width: 100%; background: var(--off); border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--text); font-size: 0.9rem; font-family: 'Inter', sans-serif; outline: none; margin-bottom: 12px; transition: border-color 0.2s; }
+  .join-input:focus { border-color: var(--green); }
+  .join-input::placeholder { color: #b0bac5; }
+  .join-btn { width: 100%; background: var(--green); color: white; border: none; border-radius: 10px; padding: 16px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.2s; }
+  .join-btn:hover { background: var(--green2); }
+  .success-msg { display: none; color: var(--green); font-size: 0.9rem; font-weight: 600; padding: 14px; background: var(--green-dim); border: 1px solid rgba(0,196,122,0.25); border-radius: 10px; margin-top: 12px; }
+  footer { background: var(--off); border-top: 1px solid var(--border); padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 0.8rem; color: var(--muted); }
+  footer a { color: var(--green); text-decoration: none; }
+  @media (max-width: 768px) { nav { padding: 0 20px; } .layers-grid { grid-template-columns: 1fr; } .verdicts-grid { grid-template-columns: 1fr; } .join-box { padding: 32px 24px; } footer { flex-direction: column; text-align: center; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo"><div class="nav-logo-mark">T</div><div class="nav-logo-text">Trust<span>iqa</span></div></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back</a>
+    <a href="#" class="nav-signin" onclick="alert('Sign in is coming soon. Join the waitlist and we will notify you the moment it opens.'); return false;">Sign In</a>
+    <a href="#join" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🏢 For Businesses and Teams</div>
+  <h1>Stop losing to scams.<br><span>Start recovering real leads.</span></h1>
+  <p class="hero-sub">Most CEOs and business owners never open their spam folder. But real prospects, real partners, and real opportunities end up there every day. Trustiqa is designed to help your team sort what is real from what is not, fast.</p>
+  <div class="insight-box">
+    <p>A lot of important emails get flagged as spam. And a lot of spam looks important. <strong>Trustiqa is being built to tell you the difference</strong>, whether something is real or fake, important or irrelevant, worth your time or worth deleting, so your team never wastes time on the wrong thing or misses the right thing.</p>
+  </div>
+  <div class="check-bar">
+    <input class="check-input" type="text" placeholder="Paste a suspicious link, email or message here..." id="checkInput">
+    <button class="check-btn" onclick="handleCheck()">🛡️ Check Trust ✓</button>
+  </div>
+</section>
+
+<section id="layers">
+  <div class="section-label">The 7-Check Verification System</div>
+  <h2 class="section-title">Seven independent checks. One clear verdict.</h2>
+  <p class="section-sub">Every submission is designed to go through seven independent checks. Here is what each one does and why it matters for your business.</p>
+  <div class="layers-grid">
+    <div class="layer"><div class="layer-num">1</div><h3>Known Threat Check</h3><p>Cross-references the sender, link, or domain against global databases of confirmed scams, phishing sites, and malware. If it has been flagged anywhere in the world, Trustiqa is designed to catch it here.</p></div>
+    <div class="layer"><div class="layer-num">2</div><h3>Behaviour Pattern Check</h3><p>Looks for suspicious patterns that known databases might miss, new domains pretending to be established companies, unusual sending behaviour, and redirect chains hiding the real destination.</p></div>
+    <div class="layer"><div class="layer-num">3</div><h3>Manipulation Detection</h3><p>Identifies language designed to pressure you into acting fast, fake urgency, authority impersonation, and fear tactics. The psychological tricks that make experienced professionals act without thinking.</p></div>
+    <div class="layer"><div class="layer-num">4</div><h3>AI Pattern Recognition</h3><p>Uses machine learning to identify patterns common in AI-generated phishing, fake invoices, and impersonation attacks. Gets smarter with every check as patterns are learned over time.</p></div>
+    <div class="layer"><div class="layer-num">5</div><h3>Community Intelligence</h3><p>When multiple businesses report the same sender or link, Trustiqa is designed to surface that signal immediately. A scam targeting one business is often targeting hundreds.</p></div>
+    <div class="layer"><div class="layer-num">6</div><h3>Deepfake and AI Content Detection</h3><p>Designed to identify AI-generated content, synthetic voices in audio messages, AI-written emails, and manipulated images. Fraud is increasingly AI-generated. This check is built for that reality.</p></div>
+  </div>
+  <div class="layer-full"><div class="layer-num">7</div><h3>Compliance and Regulatory Check</h3><p>For regulated businesses, designed to check whether incoming content contains personal data you should not be receiving, flag potential GDPR exposure, and for qualifying incidents generate a structured notification ready for regulatory reporting. Built for European businesses operating under NIS2, GDPR, and DORA.</p></div>
+</section>
+
+<section id="verdicts">
+  <div class="section-label">The Verdict</div>
+  <h2 class="section-title">Real or fake. Important or not. Act or delete.</h2>
+  <p class="section-sub">Every check returns one of three verdicts, with a plain language explanation and a clear recommended next step.</p>
+  <div class="verdicts-grid">
+    <div class="verdict"><div class="verdict-icon">✅</div><div class="verdict-label safe">Real and Safe</div><div class="verdict-desc">Verified. No threat signals. Your team can act with confidence.</div><div class="verdict-action safe">Safe to proceed</div></div>
+    <div class="verdict"><div class="verdict-icon">⚠️</div><div class="verdict-label caution">Check Before Acting</div><div class="verdict-desc">Something does not add up. Verify independently before your team responds, pays, or shares data.</div><div class="verdict-action caution">Verify first</div></div>
+    <div class="verdict"><div class="verdict-icon">🚨</div><div class="verdict-label danger">Do Not Engage</div><div class="verdict-desc">Confirmed threat signals. Delete it, block the sender, and if required by NIS2, report it.</div><div class="verdict-action danger">Stop and report</div></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="section-label">Get Early Business Access</div>
+  <h2 class="section-title">Be first when we launch</h2>
+  <p class="section-sub">Trustiqa is currently in development. Join the waitlist and we will contact you when early business access opens.</p>
+  <div class="join-box">
+    <h3>Join the Business Waitlist</h3>
+    <p>Enter your work email and we will be in touch when Trustiqa Professional is ready.</p>
+    <input type="email" class="join-input" placeholder="Your work email address" id="waitlistEmail">
+    <button class="join-btn" onclick="submitWaitlist()">Get Early Business Access →</button>
+    <div class="success-msg" id="waitlistSuccess">✓ You are on the list. We will be in touch soon.</div>
+  </div>
+</section>
+
+<footer>
+  <strong style="color:var(--dark)">Trust<span style="color:var(--green)">iqa</span></strong>
+  <span>Designed to make the internet safer for everyone. Built in Stockholm, Sweden 🇸🇪</span>
+  <div style="display:flex;gap:20px;"><a href="mailto:trustfenceai@gmail.com">Contact</a><a href="/">Home</a></div>
+</footer>
+
+<script>
+function handleCheck() {
+  const val = document.getElementById('checkInput').value.trim();
+  if (!val) { document.getElementById('checkInput').style.borderColor = '#ef4444'; return; }
+  alert('Trustiqa is coming soon. Join the waitlist to be first to use it.');
+}
+async function submitWaitlist() {
+  const email = document.getElementById('waitlistEmail').value;
+  const btn = document.querySelector('.join-btn');
+  if (!email || !email.includes('@')) { document.getElementById('waitlistEmail').style.borderColor = '#ef4444'; return; }
+  btn.textContent = 'Joining...'; btn.disabled = true;
+  try {
+    const res = await fetch('/.netlify/functions/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, source: 'professional' })
+    });
+    if (!res.ok) throw new Error('Request failed');
+    document.getElementById('waitlistEmail').style.borderColor = '#00c47a';
+    document.getElementById('waitlistSuccess').style.display = 'block';
+    document.getElementById('waitlistEmail').value = '';
+    btn.style.display = 'none';
+  } catch(err) { btn.textContent = 'Get Early Business Access →'; btn.disabled = false; alert('Something went wrong. Please try again.'); }
+}
+</script>
+</body>
+</html>

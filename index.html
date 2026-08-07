@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trustiqa — Can I Trust This?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --white: #ffffff;
+    --off: #f7f8fa;
+    --green: #00c47a;
+    --green2: #00a366;
+    --green-dim: rgba(0,196,122,0.10);
+    --green-mid: rgba(0,196,122,0.18);
+    --dark: #0d1b2a;
+    --text: #1a2332;
+    --muted: #6b7a8d;
+    --border: #e8ecf0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 34px; height: 34px; background: var(--green); border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; color: white; font-weight: 900;
+  }
+  .nav-logo-text { font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+  .nav-logo-text span { color: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-signin { color: var(--muted); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+  .nav-signin:hover { color: var(--text); }
+  .nav-cta { background: var(--green); color: white; border: none; border-radius: 9px; padding: 10px 22px; font-size: 0.875rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: background 0.2s; font-family: 'Inter', sans-serif; }
+  .nav-cta:hover { background: var(--green2); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 100px 24px 80px;
+    background: #ffffff;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-dim); border: 1px solid rgba(0,196,122,0.25);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 600; color: var(--green);
+    margin-bottom: 32px; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7.5vw, 6rem);
+    font-weight: 900; line-height: 1.0;
+    letter-spacing: -0.04em; margin-bottom: 20px;
+    color: var(--dark);
+  }
+  .hero h1 span { color: var(--green); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: var(--muted); max-width: 480px;
+    margin: 0 auto 36px; line-height: 1.7;
+  }
+  .check-trust-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--green); color: white;
+    border-radius: 14px; padding: 16px 32px;
+    font-size: 1.05rem; font-weight: 800;
+    margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,196,122,0.3);
+  }
+  .trust-pills {
+    display: flex; align-items: center; justify-content: center;
+    gap: 28px; flex-wrap: wrap; margin-bottom: 60px;
+  }
+  .pill { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .pill::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; width: 100%; }
+  .card { border-radius: 20px; padding: 44px 36px; text-decoration: none; display: block; transition: transform 0.2s, box-shadow 0.2s; text-align: left; border: 1.5px solid var(--border); background: var(--white); }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .card.private { border-color: rgba(0,196,122,0.3); background: linear-gradient(145deg, #f0faf5, #ffffff); }
+  .card.private:hover { box-shadow: 0 20px 60px rgba(0,196,122,0.12); }
+  .card.professional { border-color: rgba(0,196,122,0.3); background: linear-gradient(145deg, #f0faf5, #ffffff); }
+  .card.professional:hover { box-shadow: 0 20px 60px rgba(0,196,122,0.12); }
+  .card-icon { font-size: 2.5rem; margin-bottom: 18px; display: block; }
+  .card-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+  .card.private .card-tag { color: var(--green); }
+  .card.professional .card-tag { color: var(--green); }
+  .card-title { font-size: 1.6rem; font-weight: 900; color: var(--dark); margin-bottom: 10px; letter-spacing: -0.02em; }
+  .card-desc { font-size: 0.875rem; line-height: 1.65; margin-bottom: 28px; color: var(--muted); }
+  .card-btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 22px; border-radius: 10px; font-size: 0.875rem; font-weight: 700; }
+  .card.private .card-btn { background: var(--green); color: white; }
+  .card.professional .card-btn { background: var(--green); color: white; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 32px 24px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--off); }
+  footer a { color: var(--green); text-decoration: none; }
+
+  @media (max-width: 680px) {
+    nav { padding: 0 20px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { padding: 32px 24px; }
+    .trust-pills { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-mark">T</div>
+    <div class="nav-logo-text">Trust<span>iqa</span></div>
+  </a>
+  <div class="nav-right">
+    <a href="#" class="nav-signin" onclick="alert('Sign in is coming soon. Join the waitlist and we will notify you the moment it opens.'); return false;">Sign In</a>
+    <a href="private.html#join" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🛡 Digital Trust Verification</div>
+  <h1>Can I trust <span>this?</span></h1>
+  <p class="hero-sub">Paste any link, email, or message and get a clear trust score in seconds. No jargon. No confusion. Just a plain answer.</p>
+
+  <div class="check-trust-badge">🛡️ Check Trust ✓</div>
+
+  <div class="trust-pills">
+    <span class="pill">No login required</span>
+    <span class="pill">Real-time analysis</span>
+    <span class="pill">Private and encrypted</span>
+    <span class="pill">GDPR compliant</span>
+  </div>
+
+  <div class="cards">
+    <a href="private.html" class="card private">
+      <span class="card-icon">👤</span>
+      <div class="card-tag">For Everyday People</div>
+      <div class="card-title">Private</div>
+      <div class="card-desc">Got a suspicious email, link, or message? Find out if it is safe before you do anything.</div>
+      <div class="card-btn">Protect myself →</div>
+    </a>
+    <a href="professional.html" class="card professional">
+      <span class="card-icon">🏢</span>
+      <div class="card-tag">For Businesses and Teams</div>
+      <div class="card-title">Professional</div>
+      <div class="card-desc">Verify emails, filter real leads from scams, and protect your team from fraud without slowing down.</div>
+      <div class="card-btn">Protect my business →</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong style="color:var(--dark)">Trust<span style="color:var(--green)">iqa</span></strong> &nbsp;·&nbsp; Built in Stockholm, Sweden 🇸🇪 &nbsp;·&nbsp; <a href="mailto:trustfenceai@gmail.com">Contact</a>
+</footer>
+</body>
+</html>
